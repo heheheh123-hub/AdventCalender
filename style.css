@@ -799,3 +799,547 @@ footer::after {
 
 }
 
+
+/* =====================================
+   THE LUXURY ADVENT CALENDAR UPGRADE
+===================================== */
+
+/* Richer background */
+body {
+    background:
+        radial-gradient(ellipse at 50% 15%, rgba(181, 18, 27, 0.24), transparent 55%),
+        radial-gradient(ellipse at 10% 80%, rgba(212, 175, 55, 0.08), transparent 40%),
+        linear-gradient(145deg, #100309, #26050d 48%, #08040a);
+}
+
+/* Elegant heading */
+.hero {
+    position: relative;
+    padding-bottom: 35px;
+}
+
+.hero::after {
+    content: "✦  ❧  ✦";
+    display: block;
+    margin: 22px auto 0;
+    color: #d4af37;
+    font-family: serif;
+    font-size: 25px;
+    letter-spacing: 12px;
+    opacity: 0.85;
+}
+
+/* Grand gold calendar frame */
+.calendar-frame {
+    position: relative;
+    border: 2px solid #d4af37;
+    outline: 1px solid rgba(245, 215, 122, 0.3);
+    outline-offset: 7px;
+    box-shadow:
+        0 0 25px rgba(212, 175, 55, 0.14),
+        0 25px 80px rgba(0, 0, 0, 0.55),
+        inset 0 0 35px rgba(212, 175, 55, 0.06);
+}
+
+/* Gold corner ornaments */
+.calendar-frame::before,
+.calendar-frame::after {
+    content: "✧";
+    position: absolute;
+    color: #f5d77a;
+    font-size: 30px;
+    z-index: 5;
+    pointer-events: none;
+    text-shadow: 0 0 12px rgba(245, 215, 122, 0.7);
+}
+
+.calendar-frame::before {
+    top: 8px;
+    left: 12px;
+}
+
+.calendar-frame::after {
+    bottom: 8px;
+    right: 12px;
+}
+
+/* Make each door feel like a little keepsake */
+.door {
+    border: 1px solid rgba(245, 215, 122, 0.65);
+    box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.25),
+        0 5px 14px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gold shimmer across doors */
+.door::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        125deg,
+        transparent 35%,
+        rgba(255, 241, 184, 0.13) 50%,
+        transparent 65%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .door:not(.locked):hover::after {
+        transform: translateX(120%);
+    }
+}
+
+/* A more elegant hover */
+@media (hover: hover) and (pointer: fine) {
+    .door:not(.locked):hover {
+        border-color: #fff1b8;
+        box-shadow:
+            0 0 22px rgba(245, 215, 122, 0.3),
+            0 12px 30px rgba(0, 0, 0, 0.5);
+        z-index: 10;
+    }
+}
+
+/* Gold details in the footer */
+footer {
+    color: #d4af37;
+    letter-spacing: 2px;
+}
+
+/* Mobile spacing */
+@media (max-width: 600px) {
+    .calendar-frame {
+        outline-offset: 4px;
+    }
+
+    .hero::after {
+        font-size: 20px;
+        margin-top: 15px;
+    }
+}
+
+
+/* =====================================
+   THE SURPRISE REVEAL EXPERIENCE
+===================================== */
+
+#surpriseModal {
+    backdrop-filter: blur(12px);
+    background: rgba(5, 0, 3, 0.88);
+    padding: 20px;
+    transition: opacity 0.45s ease;
+}
+
+#surpriseModal.hidden {
+    display: none;
+}
+
+#surpriseModal:not(.hidden) {
+    animation: revealBackdrop 0.5s ease both;
+}
+
+@keyframes revealBackdrop {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Surprise card */
+#surpriseModal > div,
+.surprise-content,
+.modal-content {
+    position: relative;
+}
+
+/* Style common modal elements */
+#modalTitle {
+    color: #f5d77a;
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(27px, 5vw, 42px);
+    text-align: center;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+#modalDay {
+    color: #d4af37;
+    letter-spacing: 5px;
+    text-align: center;
+    font-size: 11px;
+}
+
+#modalMessage {
+    color: #fff1e5;
+    line-height: 1.9;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* Gold ornamental divider */
+#modalMessage::before {
+    content: "✦  ❧  ✦";
+    display: block;
+    color: #d4af37;
+    font-size: 22px;
+    margin: 12px 0 20px;
+    letter-spacing: 8px;
+}
+
+/* Closing button */
+#closeModal {
+    transition: all 0.25s ease;
+}
+
+#closeModal:hover {
+    color: #fff1b8;
+    transform: scale(1.08);
+}
+
+/* Small decorative glow */
+#surpriseModal::before {
+    content: "✧";
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d4af37;
+    font-size: 42px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    #surpriseModal {
+        padding: 14px;
+    }
+
+    #modalMessage {
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================
+   25 INDIVIDUAL ADVENT DOORS
+===================================== */
+
+.door {
+    border-radius: 5px;
+    background:
+        linear-gradient(145deg, #a91524, #650711 65%, #39040b);
+    border: 1px solid #d4af37;
+    position: relative;
+    isolation: isolate;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+/* Alternating rich crimson shades */
+.door:nth-child(4n + 1) {
+    background: linear-gradient(145deg, #b51c2c, #650711);
+}
+
+.door:nth-child(4n + 2) {
+    background: linear-gradient(145deg, #870d1a, #40040b);
+}
+
+.door:nth-child(4n + 3) {
+    background: linear-gradient(145deg, #9e1422, #52050d);
+}
+
+.door:nth-child(4n) {
+    background: linear-gradient(145deg, #76101b, #31040a);
+}
+
+/* Fine gold inner border */
+.door::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(245, 215, 122, 0.42);
+    border-radius: 3px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Gold number styling */
+.door .door-number {
+    color: #fff1b8;
+    font-family: "Bodoni Moda", serif;
+    text-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.5),
+        0 0 12px rgba(245, 215, 122, 0.25);
+}
+
+/* Decorative little star */
+.door .door-decoration {
+    color: #f5d77a;
+    opacity: 0.8;
+}
+
+/* A few special numbered doors */
+.door:nth-child(5n + 1) {
+    border-radius: 18px 4px 4px 4px;
+}
+
+.door:nth-child(5n + 3) {
+    border-radius: 4px 18px 4px 4px;
+}
+
+.door:nth-child(5n) {
+    border-radius: 4px 4px 18px 4px;
+}
+
+/* Unlocked doors glow softly */
+.door:not(.locked) {
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.18),
+        0 4px 14px rgba(0, 0, 0, 0.3),
+        0 0 10px rgba(212, 175, 55, 0.08);
+}
+
+/* Opened doors become subtly darker */
+.door.opened {
+    background: linear-gradient(145deg, #4a0910, #210309);
+    border-color: rgba(212, 175, 55, 0.55);
+}
+
+/* Locked doors */
+.door.locked {
+    filter: saturate(0.65) brightness(0.75);
+}
+
+/* Hover */
+@media (hover: hover) and (pointer: fine) {
+    .door:not(.locked):hover {
+        transform: translateY(-5px) scale(1.06);
+        border-color: #fff1b8;
+        box-shadow:
+            0 0 25px rgba(245, 215, 122, 0.3),
+            0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+}
+
+/* Touch-friendly sizing */
+@media (max-width: 600px) {
+    .door {
+        border-radius: 5px;
+    }
+
+    .door::before {
+        inset: 3px;
+    }
+}
+
+
+/* =====================================
+   AYAT'S BIRTHDAY COUNTDOWN
+===================================== */
+
+.birthday-countdown {
+    text-align: center;
+    margin: 15px auto 45px;
+    padding: 25px 12px;
+    max-width: 650px;
+    position: relative;
+}
+
+.countdown-label {
+    color: #d4af37;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.countdown-ornament {
+    color: #f5d77a;
+    font-size: 24px;
+    margin-bottom: 16px;
+    text-shadow: 0 0 15px rgba(245, 215, 122, 0.5);
+}
+
+.countdown-units {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 3vw, 25px);
+}
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 48px;
+}
+
+.countdown-unit span {
+    color: #fff1b8;
+    font-family: "Bodoni Moda", serif;
+    font-size: clamp(27px, 6vw, 43px);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+}
+
+.countdown-unit small {
+    color: #d4af37;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.countdown-colon {
+    color: #d4af37;
+    font-family: serif;
+    font-size: 28px;
+    margin-top: -13px;
+    opacity: 0.7;
+}
+
+.countdown-note {
+    color: rgba(255, 241, 229, 0.7);
+    font-family: "Bodoni Moda", serif;
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 22px;
+}
+
+@media (max-width: 400px) {
+    .countdown-units {
+        gap: 6px;
+    }
+
+    .countdown-unit {
+        min-width: 40px;
+    }
+
+    .countdown-unit small {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+}
+
+
+/* =====================================
+   DECEMBER 25 — THE GRAND FINALE
+===================================== */
+
+.door:nth-child(25) {
+    position: relative;
+    background:
+        radial-gradient(circle at center, #a77b20 0%, #6c450d 48%, #321b06 100%);
+    border: 2px solid #f5d77a;
+    border-radius: 8px;
+    box-shadow:
+        0 0 18px rgba(212, 175, 55, 0.35),
+        inset 0 0 25px rgba(255, 241, 184, 0.12),
+        0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.door:nth-child(25)::before {
+    content: "✦";
+    position: absolute;
+    inset: 5px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 8px;
+    color: #fff1b8;
+    font-size: 16px;
+    border: 1px solid rgba(255, 241, 184, 0.5);
+    pointer-events: none;
+}
+
+.door:nth-child(25) .door-number {
+    color: #fff1b8;
+    text-shadow: 0 0 15px rgba(255, 241, 184, 0.7);
+}
+
+@keyframes finaleGlow {
+    0%, 100% {
+        box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(245, 215, 122, 0.55);
+    }
+}
+
+.door:nth-child(25):not(.locked) {
+    animation: finaleGlow 3s ease-in-out infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .door:nth-child(25):not(.locked):hover {
+        transform: translateY(-6px) scale(1.1);
+        box-shadow: 0 0 35px rgba(245, 215, 122, 0.65);
+    }
+}
+
+
+/* =====================================
+   INDIVIDUAL SURPRISE PRESENTATIONS
+===================================== */
+
+.surprise-type-label {
+    color: #d4af37;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-align: center;
+    margin: 12px 0 20px;
+}
+
+.surprise-description {
+    color: #fff1e5;
+    font-family: "Bodoni Moda", serif;
+    font-size: 16px;
+    line-height: 2;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.surprise-media {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    max-height: 320px;
+    object-fit: contain;
+    margin: 20px auto;
+    border: 1px solid #d4af37;
+    border-radius: 5px;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+}
+
+.surprise-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: linear-gradient(145deg, #430711, #170309);
+    color: #f5d77a;
+    font-family: "Bodoni Moda", serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.memory-ornament,
+.interactive-ornament,
+.birthday-ornament {
+    text-align: center;
+    color: #f5d77a;
+    margin: 22px 0;
+    letter-spacing: 3px;
+}
+
+.birthday-ornament {
+    font-family: "Bodoni Moda", serif;
+    font-size: 20px;
+    text-shadow: 0 0 18px rgba(245, 215, 122, 0.45);
+}
