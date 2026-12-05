@@ -510,3 +510,292 @@ footer span {
     }
 
 }
+
+
+/* ==========================================
+   CINEMATIC ADVENT CALENDAR UPGRADE
+========================================== */
+
+/* Make the entire calendar fit more naturally */
+
+.hero {
+    padding-top: 45px;
+    padding-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(42px, 6vw, 72px);
+}
+
+.subtitle {
+    margin: 12px auto;
+}
+
+.gold-divider {
+    margin: 20px auto 30px;
+}
+
+.calendar-wrapper {
+    max-width: 1100px;
+}
+
+/* More luxurious calendar surface */
+
+.calendar-frame {
+    background:
+        radial-gradient(ellipse at 50% 0%, #a51b30 0%, transparent 65%),
+        linear-gradient(145deg, #76101f, #4b0712 55%, #28030a);
+
+    border: 2px solid #d4af37;
+
+    box-shadow:
+        0 30px 100px #000b,
+        0 0 45px #d4af3718,
+        inset 0 0 70px #16020890,
+        inset 0 0 0 7px #d4af3715;
+
+    padding: clamp(16px, 3vw, 32px);
+
+    transition: box-shadow 0.5s ease;
+}
+
+/* Decorative gold corners */
+
+.calendar-frame::before,
+.calendar-frame::after {
+    content: "✦";
+    position: absolute;
+    color: #f5df9b;
+    font-size: 24px;
+    pointer-events: none;
+}
+
+.calendar-frame::before {
+    top: 8px;
+    left: 12px;
+}
+
+.calendar-frame::after {
+    top: 8px;
+    right: 12px;
+}
+
+/* Calendar occupies more of the screen */
+
+.calendar-grid {
+    gap: clamp(7px, 1.6vw, 17px);
+    padding: 24px 0;
+}
+
+/* Beautiful individual doors */
+
+.door {
+    transform-origin: center;
+    z-index: 1;
+
+    background:
+        linear-gradient(135deg, #a51b2c, #700b1b 50%, #41050f);
+
+    box-shadow:
+        0 5px 12px #0008,
+        inset 0 0 0 2px #d4af3725,
+        inset 0 0 20px #e9b94a20;
+
+    transition:
+        transform 0.45s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.45s ease,
+        filter 0.45s ease;
+}
+
+/* Ornamental inner border */
+
+.door::before {
+    inset: 8px;
+    border: 1px solid #f5df9b90;
+}
+
+/* Desktop hover: zoom into the chosen door */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .door:hover:not(.locked) {
+        z-index: 10;
+
+        transform: scale(1.4);
+
+        box-shadow:
+            0 15px 40px #000b,
+            0 0 35px #e3bc55a0,
+            inset 0 0 25px #f5df9b55;
+
+        filter: brightness(1.18);
+    }
+
+    .door.locked:hover {
+        transform: none;
+    }
+
+}
+
+/* Opened doors have a special gold appearance */
+
+.door.opened {
+    background:
+        linear-gradient(145deg, #f5df9b, #d4af37 55%, #987020);
+
+    box-shadow:
+        0 0 20px #d4af3760,
+        inset 0 0 20px #fff5c060;
+}
+
+/* Door opening animation */
+
+.door.zooming {
+    z-index: 15;
+    animation: doorZoom 0.45s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes doorZoom {
+    0% {
+        transform: scale(1);
+    }
+
+    65% {
+        transform: scale(2.1);
+        filter: brightness(1.4);
+    }
+
+    100% {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+}
+
+/* Make the surprise reveal feel cinematic */
+
+.modal-backdrop {
+    animation: backdropReveal 0.5s ease;
+}
+
+@keyframes backdropReveal {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0);
+    }
+
+    to {
+        opacity: 1;
+        backdrop-filter: blur(8px);
+    }
+}
+
+.modal-content {
+    border: 2px solid #d4af37;
+
+    outline: 1px solid #d4af3760;
+    outline-offset: 7px;
+
+    box-shadow:
+        0 30px 100px #000d,
+        0 0 50px #d4af3730,
+        inset 0 0 50px #d4af3715;
+}
+
+/* Extra festive decoration */
+
+footer {
+    position: relative;
+}
+
+footer::before,
+footer::after {
+    content: "✧";
+    position: absolute;
+    top: 25px;
+    color: #d4af3770;
+    font-size: 24px;
+}
+
+footer::before {
+    left: 25%;
+}
+
+footer::after {
+    right: 25%;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .hero {
+        padding-top: 35px;
+    }
+
+    .calendar-wrapper {
+        max-width: 850px;
+    }
+
+    .calendar-grid {
+        gap: 10px;
+    }
+
+    .door-number {
+        font-size: clamp(24px, 4vw, 38px);
+    }
+
+}
+
+/* PHONE */
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .calendar-wrapper {
+        padding: 0 12px;
+    }
+
+    .calendar-frame {
+        padding: 15px 10px;
+    }
+
+    .calendar-grid {
+        gap: 7px;
+    }
+
+    .door {
+        min-width: 0;
+        aspect-ratio: 0.88;
+    }
+
+    .door-number {
+        font-size: clamp(18px, 6vw, 27px);
+    }
+
+    .door:active:not(.locked) {
+        transform: scale(1.12);
+    }
+
+    .calendar-top,
+    .calendar-bottom {
+        letter-spacing: 1px;
+    }
+
+}
+
+/* Reduce motion when requested */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
