@@ -179,11 +179,19 @@ function createCalendar() {
 // OPEN A DOOR
 // ==========================================
 
+
 function openDoor(day) {
 
     const surprise = surprises[day - 1];
 
     if (!surprise) return;
+
+    const doors = document.querySelectorAll(".door");
+    const selectedDoor = doors[day - 1];
+
+    if (!selectedDoor) return;
+
+    // Save opened door
 
     if (!openedDoors.includes(day)) {
 
@@ -200,6 +208,8 @@ function openDoor(day) {
 
     }
 
+    // Prepare surprise
+
     modalDay.textContent =
         `DECEMBER ${String(day).padStart(2, "0")}`;
 
@@ -207,12 +217,23 @@ function openDoor(day) {
 
     modalMessage.textContent = surprise.message;
 
-    surpriseModal.classList.remove("hidden");
+    // Animate selected door
 
-    createCalendar();
+    selectedDoor.classList.add("zooming");
+
+    // Show surprise after animation
+
+    setTimeout(() => {
+
+        surpriseModal.classList.remove("hidden");
+
+        selectedDoor.classList.remove("zooming");
+
+        createCalendar();
+
+    }, 400);
 
 }
-
 
 // ==========================================
 // PROGRESS
