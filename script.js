@@ -48,9 +48,6 @@ let today = isDecember2026
 
 // Temporary content.
 // We'll personalise all 25 surprises later.
-
-const surprises = [
-
     
 const surprises = [
     { day: 1, type: "letter", title: "A Little Beginning", message: "A little something to begin your December. ❤️" },
