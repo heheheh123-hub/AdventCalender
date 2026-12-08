@@ -339,21 +339,37 @@ function renderSurpriseContent(surprise) {
 }
 
 
-function openDoor(day) {
 
+function createRevealSparkles() {
+    const sparkleSymbols = ["✦", "✧", "⋆", "·"];
+
+    for (let i = 0; i < 28; i++) {
+        const sparkle = document.createElement("span");
+
+        sparkle.className = "reveal-sparkle";
+        sparkle.textContent =
+            sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+
+        sparkle.style.left = Math.random() * 100 + "%";
+        sparkle.style.top = Math.random() * 100 + "%";
+        sparkle.style.animationDelay = Math.random() * 0.8 + "s";
+
+        surpriseModal.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 2400);
+    }
+}
+
+function openDoor(day) {
     const surprise = surprises[day - 1];
 
     if (!surprise) return;
 
-    const doors = document.querySelectorAll(".door");
-    const selectedDoor = doors[day - 1];
+    const selectedDoor = document.querySelectorAll(".door")[day - 1];
 
-    if (!selectedDoor) return;
-
-    // Save opened door
+    if (!selectedDoor || selectedDoor.classList.contains("locked")) return;
 
     if (!openedDoors.includes(day)) {
-
         openedDoors.push(day);
 
         try {
@@ -364,33 +380,23 @@ function openDoor(day) {
         } catch (error) {
             console.warn("Could not save opened doors.");
         }
-
     }
-
-    // Prepare surprise
 
     modalDay.textContent =
         `DECEMBER ${String(day).padStart(2, "0")}`;
 
     modalTitle.textContent = surprise.title;
 
-renderSurpriseContent(surprise);
-    // Animate selected door
+    renderSurpriseContent(surprise);
 
     selectedDoor.classList.add("zooming");
 
-    // Show surprise after animation
-
     setTimeout(() => {
-
         surpriseModal.classList.remove("hidden");
-
+        createRevealSparkles();
         selectedDoor.classList.remove("zooming");
-
         createCalendar();
-
-    }, 400);
-
+    }, 650);
 }
 
 // ==========================================
