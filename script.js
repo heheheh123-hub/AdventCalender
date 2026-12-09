@@ -184,6 +184,7 @@ function createCalendar() {
 // ==========================================
 
 
+
 function renderSurpriseContent(surprise) {
     modalMessage.replaceChildren();
 
@@ -199,11 +200,6 @@ function renderSurpriseContent(surprise) {
     const typeLabel = document.createElement("div");
     typeLabel.className = "surprise-type-label";
     typeLabel.textContent = typeLabels[surprise.type] || "A SURPRISE";
-
-    const message = document.createElement("p");
-    message.className = "surprise-description";
-    message.textContent = surprise.message;
-
     modalMessage.appendChild(typeLabel);
 
     if (surprise.type === "photo") {
@@ -249,6 +245,34 @@ function renderSurpriseContent(surprise) {
         ornament.className = "interactive-ornament";
         ornament.textContent = "✧  SOMETHING SPECIAL AWAITS  ✧";
         modalMessage.appendChild(ornament);
+
+        const instruction = document.createElement("p");
+        instruction.className = "interactive-instruction";
+        instruction.textContent = "A little secret has been kept here just for you.";
+        modalMessage.appendChild(instruction);
+
+        const revealButton = document.createElement("button");
+        revealButton.className = "secret-reveal-button";
+        revealButton.type = "button";
+        revealButton.textContent = "OPEN YOUR LITTLE SECRET";
+
+        const secret = document.createElement("div");
+        secret.className = "secret-reveal hidden";
+        secret.textContent = surprise.reveal ||
+            "If I could give you one thing, it would be the ability to see yourself through my eyes. Maybe then you'd understand just how special you are to me.";
+
+        revealButton.addEventListener("click", () => {
+            secret.classList.remove("hidden");
+            secret.classList.add("secret-revealed");
+            revealButton.textContent = "YOUR SECRET IS OPEN";
+            revealButton.disabled = true;
+            revealButton.setAttribute("aria-expanded", "true");
+        });
+
+        revealButton.setAttribute("aria-expanded", "false");
+
+        modalMessage.appendChild(revealButton);
+        modalMessage.appendChild(secret);
     }
 
     if (surprise.type === "birthday") {
@@ -257,84 +281,10 @@ function renderSurpriseContent(surprise) {
         ornament.textContent = "25  ✦  HAPPY BIRTHDAY  ✦  25";
         modalMessage.appendChild(ornament);
     }
-
-    modalMessage.appendChild(message);
-}
-
-function renderSurpriseContent(surprise) {
-    modalMessage.replaceChildren();
-
-    const typeLabels = {
-        letter: "A LETTER FOR YOU",
-        photo: "A PHOTOGRAPH FOR YOU",
-        video: "A LITTLE FILM",
-        memory: "A MEMORY TO KEEP",
-        interactive: "A LITTLE ADVENTURE",
-        birthday: "YOUR SPECIAL DAY"
-    };
-
-    const typeLabel = document.createElement("div");
-    typeLabel.className = "surprise-type-label";
-    typeLabel.textContent = typeLabels[surprise.type] || "A SURPRISE";
 
     const message = document.createElement("p");
     message.className = "surprise-description";
     message.textContent = surprise.message;
-
-    modalMessage.appendChild(typeLabel);
-
-    if (surprise.type === "photo") {
-        if (surprise.media) {
-            const photo = document.createElement("img");
-            photo.src = surprise.media;
-            photo.alt = "A special photograph";
-            photo.className = "surprise-media";
-            modalMessage.appendChild(photo);
-        } else {
-            const placeholder = document.createElement("div");
-            placeholder.className = "surprise-placeholder";
-            placeholder.textContent = "✧  YOUR PHOTO WILL GO HERE  ✧";
-            modalMessage.appendChild(placeholder);
-        }
-    }
-
-    if (surprise.type === "video") {
-        if (surprise.media) {
-            const video = document.createElement("video");
-            video.src = surprise.media;
-            video.controls = true;
-            video.playsInline = true;
-            video.className = "surprise-media";
-            modalMessage.appendChild(video);
-        } else {
-            const placeholder = document.createElement("div");
-            placeholder.className = "surprise-placeholder";
-            placeholder.textContent = "▶  YOUR VIDEO WILL GO HERE  ◀";
-            modalMessage.appendChild(placeholder);
-        }
-    }
-
-    if (surprise.type === "memory") {
-        const ornament = document.createElement("div");
-        ornament.className = "memory-ornament";
-        ornament.textContent = "❧  ✦  ❧";
-        modalMessage.appendChild(ornament);
-    }
-
-    if (surprise.type === "interactive") {
-        const ornament = document.createElement("div");
-        ornament.className = "interactive-ornament";
-        ornament.textContent = "✧  SOMETHING SPECIAL AWAITS  ✧";
-        modalMessage.appendChild(ornament);
-    }
-
-    if (surprise.type === "birthday") {
-        const ornament = document.createElement("div");
-        ornament.className = "birthday-ornament";
-        ornament.textContent = "25  ✦  HAPPY BIRTHDAY  ✦  25";
-        modalMessage.appendChild(ornament);
-    }
-
     modalMessage.appendChild(message);
 }
 
