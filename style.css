@@ -1606,3 +1606,97 @@ footer {
         gap: 7px;
     }
 }
+
+
+/* =========================================
+   INTERACTIVE SECRET REVEALS
+========================================= */
+
+.interactive-instruction {
+    color: rgba(255, 248, 231, 0.75);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 18px auto;
+    max-width: 340px;
+}
+
+.secret-reveal-button {
+    display: block;
+    margin: 24px auto;
+    padding: 14px 25px;
+    border: 1px solid #d4af37;
+    border-radius: 2px;
+    background: linear-gradient(135deg, #8d101d, #4b0710);
+    color: #fff1b8;
+    font-family: "Inter", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.secret-reveal-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+}
+
+.secret-reveal-button:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.secret-reveal.hidden {
+    display: none;
+}
+
+.secret-reveal {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 24px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    background: linear-gradient(
+        145deg,
+        rgba(105, 10, 23, 0.5),
+        rgba(15, 9, 15, 0.8)
+    );
+    color: #fff1d6;
+    font-family: "Bodoni Moda", serif;
+    font-size: 19px;
+    line-height: 1.8;
+    text-align: center;
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.08);
+}
+
+.secret-revealed {
+    animation: secretUnseal 0.8s ease both;
+}
+
+@keyframes secretUnseal {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .secret-reveal-button {
+        width: 100%;
+        max-width: 290px;
+        padding: 15px 12px;
+        font-size: 9px;
+    }
+
+    .secret-reveal {
+        padding: 19px;
+        font-size: 17px;
+    }
+}
+
