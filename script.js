@@ -473,6 +473,18 @@ function renderSurpriseContent(surprise) {
     typeLabel.textContent = typeLabels[surprise.type] || "A SURPRISE";
     modalMessage.appendChild(typeLabel);
 
+/* WELCOME EXPERIENCE */
+if (surprise.experience === "welcome") {
+    addText("✦ A LITTLE SOMETHING, MADE JUST FOR YOU ✦", "interactive-ornament");
+
+    addReveal(
+        "OPEN YOUR FIRST LITTLE SURPRISE",
+        "Meri jaan, if I could wrap up all the love I have for you and put it inside this little calendar, I would. Every door is a reminder that you're thought about, appreciated and loved. I hope December gives you as many reasons to smile as you give me. ❤️"
+    );
+
+    addText("25 DAYS. 25 LITTLE SURPRISES. ONE VERY SPECIAL GIRL.", "surprise-placeholder");
+}
+
     /* PHOTOGRAPH */
     if (surprise.experience === "photo") {
         if (surprise.media) {
