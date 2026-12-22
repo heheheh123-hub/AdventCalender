@@ -1700,3 +1700,233 @@ footer {
     }
 }
 
+
+/* ==========================================
+   THE 25 SURPRISE EXPERIENCES
+========================================== */
+
+.interactive-question {
+    color: #ffe8ae;
+    font-family: "Bodoni Moda", serif;
+    font-size: 20px;
+    line-height: 1.6;
+    text-align: center;
+    margin: 22px auto;
+}
+
+.surprise-list-item {
+    width: 100%;
+    max-width: 430px;
+    margin: 9px auto;
+    padding: 13px 16px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    background: rgba(255, 255, 255, 0.035);
+    color: #fff0d0;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.quiz-options,
+.gift-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 430px;
+    margin: 20px auto;
+}
+
+.quiz-option,
+.gift-option {
+    min-height: 55px;
+    padding: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    background: rgba(95, 12, 26, 0.65);
+    color: #fff1d0;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.quiz-option:hover:not(:disabled),
+.gift-option:hover:not(:disabled) {
+    background: rgba(151, 26, 45, 0.8);
+    border-color: #ffe5a0;
+    transform: translateY(-2px);
+}
+
+.quiz-option:disabled,
+.gift-option:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.quiz-result {
+    min-height: 25px;
+    margin: 18px auto;
+    color: #f5d77a;
+    font-family: "Bodoni Moda", serif;
+    font-size: 17px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.secret-answer-input {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 18px auto;
+    padding: 15px;
+    border: 1px solid #d4af37;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff1b8;
+    text-align: center;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    outline: none;
+}
+
+.secret-answer-input:focus {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+.constellation-sky {
+    display: flex;
+    min-height: 190px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin: 20px auto;
+    padding: 25px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background:
+        radial-gradient(circle at 20% 25%, #fff1b8 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 65%, #fff1b8 0 1px, transparent 2px),
+        radial-gradient(circle at 60% 20%, #fff1b8 0 1px, transparent 2px),
+        radial-gradient(circle at 35% 75%, #fff1b8 0 1px, transparent 2px),
+        linear-gradient(145deg, #071426, #11102a);
+    color: #f5d77a;
+    font-size: 20px;
+    letter-spacing: 8px;
+}
+
+.constellation-name {
+    color: #fff1b8;
+    font-family: "Bodoni Moda", serif;
+    font-size: 38px;
+    letter-spacing: 7px;
+    text-shadow: 0 0 20px rgba(245, 215, 122, 0.65);
+}
+
+.virtual-bouquet {
+    margin: 25px auto;
+    padding: 25px 10px;
+    font-size: 44px;
+    text-align: center;
+    background: radial-gradient(ellipse, rgba(212, 175, 55, 0.12), transparent 70%);
+}
+
+.surprise-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px auto;
+}
+
+.surprise-gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+}
+
+.scratch-card {
+    display: flex;
+    min-height: 130px;
+    align-items: center;
+    justify-content: center;
+    margin: 22px auto;
+    padding: 20px;
+    border: 2px solid #d4af37;
+    background:
+        repeating-linear-gradient(
+            135deg,
+            #7c1021,
+            #7c1021 12px,
+            #590a18 12px,
+            #590a18 24px
+        );
+    color: #ffe9a8;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s ease;
+}
+
+.scratch-card:hover {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+.scratch-card.scratch-open {
+    background: #17271e;
+    color: #d9edbd;
+    cursor: default;
+}
+
+.alicante-scene {
+    margin: 20px auto;
+    padding: 35px 15px;
+    border: 1px solid #e9ce8a;
+    background:
+        radial-gradient(circle at 50% 20%, rgba(255, 231, 163, 0.65), transparent 25%),
+        linear-gradient(180deg, #e5a95f 0%, #68b8c4 48%, #155777 100%);
+    color: #fff9dd;
+    font-family: "Bodoni Moda", serif;
+    font-size: 25px;
+    letter-spacing: 4px;
+    text-align: center;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.surprise-description {
+    margin: 22px auto 10px;
+    max-width: 460px;
+    color: rgba(255, 248, 231, 0.88);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 2;
+    text-align: center;
+}
+
+.secret-reveal {
+    animation: secretUnseal 0.8s ease both;
+}
+
+.secret-reveal.hidden {
+    display: none;
+}
+
+@media (max-width: 480px) {
+    .quiz-options,
+    .gift-options {
+        grid-template-columns: 1fr;
+    }
+
+    .constellation-name {
+        font-size: 29px;
+    }
+
+    .interactive-question {
+        font-size: 18px;
+    }
+
+    .surprise-list-item {
+        font-size: 11px;
+    }
+}
