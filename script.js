@@ -70,19 +70,19 @@ const surprises = [
         day: 3,
         type: "interactive",
         title: "Ten Things I Adore About You",
-        message: "Ten little reminders of how wonderful you are.",
+        message: "There are more than ten by the way these are just a snippet of some",
         experience: "compliments",
         items: [
-            "Your beautiful smile.",
-            "The way your eyes light up.",
-            "Your laugh, especially when you cannot stop laughing.",
-            "The way you make ordinary moments special.",
-            "Your adorable little expressions.",
-            "Your kindness, even in the smallest things.",
-            "Your voice and the comfort it brings me.",
-            "Your determination.",
-            "All the little things that make you unmistakably you.",
-            "Simply the fact that you're you. That's already enough."
+            "The sudden, reckless lighting up of your eyes behind your glasses when something excites you, almost like watching a dark room get set ablaze from the inside out",
+            "The sound of you completely losing control to your own laugh, breathless and unguarded, until it ruins every ounce of composure I had left",
+            "Your smile is the exact moment my whole world remembers how to breathe",
+            "Every micro-expression you pull without realising, the slight scrunch of your nose, the stubborn tilt of your head, the way your pout threatens me before you even speal",
+            "The fierce, quiet tenderness you hide beneath your armour, the softness you onle bleed out in small gestures towards me",
+            "The low, hypnotic drag of your voice against my ear that slows my pulse, quets every storm in my head, and pulls me straight to my knees",
+            "That sharp and unshakeable fire in you, the way you refuse to give up and do everything which is such an intoxicating ambition",
+            "Every specific detail sewn into your soul, the exact thing which made me fall for you so hard that even breathing is done for just to be with you",
+            "The quiet magic you carry that turns dead air and wasted afternoons into the memories I could only ever want",
+            "Simply the fact that you're you. That's more than I ever knew how to ask for"
         ]
     },
     {
@@ -97,7 +97,7 @@ const surprises = [
         day: 5,
         type: "letter",
         title: "If I Could Give You Anything",
-        message: "If I could give you anything, I'd give you the ability to see yourself through my eyes. Maybe then you'd understand how beautiful you are, how much you matter, and how much happiness you bring into my life. I'd give you every reason to smile, every peaceful night, and every reminder that you deserve the loveliest things.",
+        message: "Meri jaan, If I could give you anything in this world, I wouldn’t bother with things that fade or sit behind glass—none of it holds a candle to the fire you already carry in your chest. I would give you a single night inside my head, just so you could feel the exact wreckage you cause in me. I’d let you hear how violently my pulse changes the second your voice enters my ear, and let you feel the pull in my ribs every time your eyes lock onto mine through those frames—unguarded, sharp, and completely lethal. I’d make you see yourself the way I see you when the light hits your skin and you aren’t even trying: intoxicating, untouchable, and entirely mine to use, to own, to live with, to enjoy life with. If I could give you anything, I would strip every ounce of distance out of existence and put my hands on you right now. No more screens, no more aching through glass, no more staring at pictures wishing my thumb could trace the curve of your lips or brush the edge of that cloth sitting against your collarbone. I’d give you the warmth of my chest against your back, my breath right against your temple, and the kind of fierce, breathless closeness where the rest of the world goes completely dead silent and there’s nothing left but the two of us. I would give you a sanctuary built purely around your peace—where you never have to swallow your feelings, never have to brace yourself, and never have to wear your armor for a single second. I’d take every heavy thought that keeps you awake and burn it down myself, leaving you with nothing but quiet mornings, steady hands holding yours, and the unshakeable certainty that you are worshipped for every sharp edge, every stubborn glance, and every soft piece you only ever bleed out for me. More than anything, bubba, if I could give you anything, I’d give you the proof—etched straight into your bones—that my heart doesn't know how to beat for anyone else. Not in this lifetime, not in any other. You are the fever I never want to break, the quiet I’ve been starving for, and the only person on this earth I will ever belong to completely. Your, and forever yours, Your gimp/prick/pleb/shmuck/plonker/donkey..",
         experience: "letter"
     },
     {
